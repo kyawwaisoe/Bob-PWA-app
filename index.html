@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOB Lists</title>
+    <link rel="manifest" href="/manifest.json" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .shadow-emboss {
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1), 0px -5px 15px rgba(255, 255, 255, 0.6);
+        }
+        
+        .shadow-inset {
+            box-shadow: inset 0px 2px 5px rgba(0, 0, 0, 0.1), inset 0px -2px 5px rgba(255, 255, 255, 0.6);
+        }
+
+        .shadow-press:active {
+            box-shadow: inset 0px 2px 5px rgba(0, 0, 0, 0.1), inset 0px -2px 5px rgba(255, 255, 255, 0.6);
+            transform: scale(0.98);
+        }
+
+        @keyframes glow {
+            0%, 100% { color: #facc15; text-shadow: 0 0 5px #facc15, 0 0 10px #facc15; }
+            50% { color: #fde047; text-shadow: 0 0 10px #fde047, 0 0 20px #fde047; }
+        }
+        .animate-glow {
+            animation: glow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            animation: marquee 10s linear infinite;
+        }
+
+        .daily-input {
+             @apply w-full p-2 text-center rounded-lg shadow-inset;
+        }
+
+        .compact-box {
+            @apply p-4;
+        }
+
+        .fighter-box {
+            @apply p-2 text-center rounded-xl shadow-emboss shadow-press transition-transform duration-150 cursor-pointer w-2/5;
+        }
+
+        .list-name-input {
+            @apply w-full p-2 text-center rounded-lg shadow-inset bg-gray-100 font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-2 md:p-4">
+    <div id="main-app" class="w-full max-w-2xl">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-sm text-gray-500"></h2>
+        </div>
+        
+        <div class="bg-gray-200 text-center py-3 rounded-xl shadow-emboss mb-4">
+            <h1 class="text-2xl font-bold tracking-wide animate-glow">BOB Lists</h1>
+        </div>
+
+        <div class="flex flex-row gap-2 mb-4 justify-center">
+            <div class="bg-green-100 fighter-box">
+                <h2 class="text-sm font-bold text-green-700">Green Fighter Win</h2>
+            </div>
+            <div class="bg-red-100 fighter-box">
+                <h2 class="text-sm font-bold text-red-700">Red Fighter Lose</h2>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mb-4" data-list-id="1">
+                <input type="text" id="list-name-1" class="list-name-input mb-2" placeholder="အမည်ပေးရန်..." />
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္လာ:</span>
+                        <input type="number" class="daily-input" id="monday-input-1" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">အင်္ဂါ:</span>
+                        <input type="number" class="daily-input" id="tuesday-input-1" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ဗုဒ္ဓဟူး:</span>
+                        <input type="number" class="daily-input" id="wednesday-input-1" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ကြာသပတေး:</span>
+                        <input type="number" class="daily-input" id="thursday-input-1" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">သောကြာ:</span>
+                        <input type="number" class="daily-input" id="friday-input-1" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">စနေ:</span>
+                        <input type="number" class="daily-input" id="saturday-input-1" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္ဂနွေ:</span>
+                        <input type="number" class="daily-input" id="sunday-input-1" value="" />
+                    </div>
+                </div>
+                <div class="bg-gray-100 compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စုစုပေါင်း:</span>
+                        <span id="total-result-1" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စာရင်းကိုင်:</span>
+                        <input type="number" id="accounting-input-1" class="w-2/3 md:w-1/2 p-1 text-center rounded-lg shadow-inset text-lg text-blue-500 font-semibold" value="" />
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t-2 border-dashed border-gray-300">
+                        <span class="text-lg font-bold text-gray-800">အပြီးသတ်ရလဒ်:</span>
+                        <span id="final-result-1" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mb-4" data-list-id="2">
+                <input type="text" id="list-name-2" class="list-name-input mb-2" placeholder="အမည်ပေးရန်..." />
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္လာ:</span>
+                        <input type="number" class="daily-input" id="monday-input-2" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">အင်္ဂါ:</span>
+                        <input type="number" class="daily-input" id="tuesday-input-2" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ဗုဒ္ဓဟူး:</span>
+                        <input type="number" class="daily-input" id="wednesday-input-2" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ကြာသပတေး:</span>
+                        <input type="number" class="daily-input" id="thursday-input-2" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">သောကြာ:</span>
+                        <input type="number" class="daily-input" id="friday-input-2" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">စနေ:</span>
+                        <input type="number" class="daily-input" id="saturday-input-2" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္ဂနွေ:</span>
+                        <input type="number" class="daily-input" id="sunday-input-2" value="" />
+                    </div>
+                </div>
+                <div class="bg-gray-100 compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စုစုပေါင်း:</span>
+                        <span id="total-result-2" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စာရင်းကိုင်:</span>
+                        <input type="number" id="accounting-input-2" class="w-2/3 md:w-1/2 p-1 text-center rounded-lg shadow-inset text-lg text-blue-500 font-semibold" value="" />
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t-2 border-dashed border-gray-300">
+                        <span class="text-lg font-bold text-gray-800">အပြီးသတ်ရလဒ်:</span>
+                        <span id="final-result-2" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mb-4" data-list-id="3">
+                <input type="text" id="list-name-3" class="list-name-input mb-2" placeholder="အမည်ပေးရန်..." />
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္လာ:</span>
+                        <input type="number" class="daily-input" id="monday-input-3" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">အင်္ဂါ:</span>
+                        <input type="number" class="daily-input" id="tuesday-input-3" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ဗုဒ္ဓဟူး:</span>
+                        <input type="number" class="daily-input" id="wednesday-input-3" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ကြာသပတေး:</span>
+                        <input type="number" class="daily-input" id="thursday-input-3" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">သောကြာ:</span>
+                        <input type="number" class="daily-input" id="friday-input-3" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">စနေ:</span>
+                        <input type="number" class="daily-input" id="saturday-input-3" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္ဂနွေ:</span>
+                        <input type="number" class="daily-input" id="sunday-input-3" value="" />
+                    </div>
+                </div>
+                <div class="bg-gray-100 compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စုစုပေါင်း:</span>
+                        <span id="total-result-3" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စာရင်းကိုင်:</span>
+                        <input type="number" id="accounting-input-3" class="w-2/3 md:w-1/2 p-1 text-center rounded-lg shadow-inset text-lg text-blue-500 font-semibold" value="" />
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t-2 border-dashed border-gray-300">
+                        <span class="text-lg font-bold text-gray-800">အပြီးသတ်ရလဒ်:</span>
+                        <span id="final-result-3" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mb-4" data-list-id="4">
+                <input type="text" id="list-name-4" class="list-name-input mb-2" placeholder="အမည်ပေးရန်..." />
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္လာ:</span>
+                        <input type="number" class="daily-input" id="monday-input-4" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">အင်္ဂါ:</span>
+                        <input type="number" class="daily-input" id="tuesday-input-4" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ဗုဒ္ဓဟူး:</span>
+                        <input type="number" class="daily-input" id="wednesday-input-4" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ကြာသပတေး:</span>
+                        <input type="number" class="daily-input" id="thursday-input-4" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">သောကြာ:</span>
+                        <input type="number" class="daily-input" id="friday-input-4" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">စနေ:</span>
+                        <input type="number" class="daily-input" id="saturday-input-4" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္ဂနွေ:</span>
+                        <input type="number" class="daily-input" id="sunday-input-4" value="" />
+                    </div>
+                </div>
+                <div class="bg-gray-100 compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စုစုပေါင်း:</span>
+                        <span id="total-result-4" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စာရင်းကိုင်:</span>
+                        <input type="number" id="accounting-input-4" class="w-2/3 md:w-1/2 p-1 text-center rounded-lg shadow-inset text-lg text-blue-500 font-semibold" value="" />
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t-2 border-dashed border-gray-300">
+                        <span class="text-lg font-bold text-gray-800">အပြီးသတ်ရလဒ်:</span>
+                        <span id="final-result-4" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mb-4" data-list-id="5">
+                <input type="text" id="list-name-5" class="list-name-input mb-2" placeholder="အမည်ပေးရန်..." />
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္လာ:</span>
+                        <input type="number" class="daily-input" id="monday-input-5" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">အင်္ဂါ:</span>
+                        <input type="number" class="daily-input" id="tuesday-input-5" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ဗုဒ္ဓဟူး:</span>
+                        <input type="number" class="daily-input" id="wednesday-input-5" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ကြာသပတေး:</span>
+                        <input type="number" class="daily-input" id="thursday-input-5" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">သောကြာ:</span>
+                        <input type="number" class="daily-input" id="friday-input-5" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">စနေ:</span>
+                        <input type="number" class="daily-input" id="saturday-input-5" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္ဂနွေ:</span>
+                        <input type="number" class="daily-input" id="sunday-input-5" value="" />
+                    </div>
+                </div>
+                <div class="bg-gray-100 compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စုစုပေါင်း:</span>
+                        <span id="total-result-5" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စာရင်းကိုင်:</span>
+                        <input type="number" id="accounting-input-5" class="w-2/3 md:w-1/2 p-1 text-center rounded-lg shadow-inset text-lg text-blue-500 font-semibold" value="" />
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t-2 border-dashed border-gray-300">
+                        <span class="text-lg font-bold text-gray-800">အပြီးသတ်ရလဒ်:</span>
+                        <span id="final-result-5" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mb-4" data-list-id="6">
+                <input type="text" id="list-name-6" class="list-name-input mb-2" placeholder="အမည်ပေးရန်..." />
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္လာ:</span>
+                        <input type="number" class="daily-input" id="monday-input-6" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">အင်္ဂါ:</span>
+                        <input type="number" class="daily-input" id="tuesday-input-6" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ဗုဒ္ဓဟူး:</span>
+                        <input type="number" class="daily-input" id="wednesday-input-6" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">ကြာသပတေး:</span>
+                        <input type="number" class="daily-input" id="thursday-input-6" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">သောကြာ:</span>
+                        <input type="number" class="daily-input" id="friday-input-6" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">စနေ:</span>
+                        <input type="number" class="daily-input" id="saturday-input-6" value="" />
+                    </div>
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-gray-100 shadow-emboss">
+                        <span class="font-semibold text-gray-700 w-1/4">တနင်္ဂနွေ:</span>
+                        <input type="number" class="daily-input" id="sunday-input-6" value="" />
+                    </div>
+                </div>
+                <div class="bg-gray-100 compact-box rounded-xl shadow-emboss shadow-press transition-transform duration-150 mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စုစုပေါင်း:</span>
+                        <span id="total-result-6" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-lg font-bold text-gray-800">စာရင်းကိုင်:</span>
+                        <input type="number" id="accounting-input-6" class="w-2/3 md:w-1/2 p-1 text-center rounded-lg shadow-inset text-lg text-blue-500 font-semibold" value="" />
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t-2 border-dashed border-gray-300">
+                        <span class="text-lg font-bold text-gray-800">အပြီးသတ်ရလဒ်:</span>
+                        <span id="final-result-6" class="text-2xl font-extrabold text-gray-500">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button id="reset-button" class="bg-blue-500 text-white font-bold py-3 rounded-xl shadow-emboss shadow-press transition-transform duration-150 mt-4 w-full">
+           အချက်အလက်အားလုံး ရှင်းလင်းရန်
+        </button>
+    </div>
+    
+    <div class="fixed bottom-0 left-0 w-full py-1 overflow-hidden">
+        <div class="marquee font-bold text-lg text-yellow-500">Owner by Kyaw Wai Soe</div>
+    </div>
+    
+    <script>
+        const totalLists = 6; // ဇယားကွက်အရေအတွက်ကို 6 အဖြစ် ပြောင်းလဲလိုက်ပြီ
+        const daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+        // တစ်ခုချင်းစီရဲ့ ရလဒ်တွေကို တွက်ချက်ပြီး update လုပ်ပေးမယ့် function
+        function updateListResults(listId) {
+            let total = 0;
+            daysOfWeek.forEach(day => {
+                const inputId = `${day}-input-${listId}`;
+                const input = document.getElementById(inputId);
+                if (input) {
+                    const value = parseFloat(input.value);
+                    if (!isNaN(value)) {
+                        total += value;
+                        if (value >= 0) {
+                            input.classList.remove('text-red-500');
+                            input.classList.add('text-green-600');
+                        } else {
+                            input.classList.remove('text-green-600');
+                            input.classList.add('text-red-500');
+                        }
+                    } else {
+                        input.classList.remove('text-green-600', 'text-red-500');
+                    }
+                }
+            });
+
+            const totalResultElement = document.getElementById(`total-result-${listId}`);
+            totalResultElement.textContent = total;
+            if (total >= 0) {
+                totalResultElement.classList.remove('text-red-500', 'text-gray-500');
+                totalResultElement.classList.add('text-green-600');
+            } else {
+                totalResultElement.classList.remove('text-green-600', 'text-gray-500');
+                totalResultElement.classList.add('text-red-500');
+            }
+            if (total === 0) {
+                totalResultElement.classList.add('text-gray-500');
+            }
+
+            const accountingValue = parseFloat(document.getElementById(`accounting-input-${listId}`).value) || 0;
+            const finalResult = total + accountingValue;
+            const finalResultElement = document.getElementById(`final-result-${listId}`);
+            finalResultElement.textContent = finalResult;
+            if (finalResult >= 0) {
+                finalResultElement.classList.remove('text-red-500', 'text-gray-500');
+                finalResultElement.classList.add('text-green-600');
+            } else {
+                finalResultElement.classList.remove('text-green-600', 'text-gray-500');
+                finalResultElement.classList.add('text-red-500');
+            }
+            if (finalResult === 0) {
+                finalResultElement.classList.add('text-gray-500');
+            }
+        }
+
+        // Data တွေကို Local Storage ထဲမှာ သိမ်းဆည်းမယ့် function
+        function saveData() {
+            const data = {};
+            for (let i = 1; i <= totalLists; i++) {
+                // စာရင်းအမည်ကို သိမ်းဆည်းမယ်
+                const nameInput = document.getElementById(`list-name-${i}`);
+                if (nameInput) {
+                    data[`list-name-${i}`] = nameInput.value;
+                }
+                
+                daysOfWeek.forEach(day => {
+                    const inputId = `${day}-input-${i}`;
+                    const input = document.getElementById(inputId);
+                    if (input) {
+                        data[inputId] = input.value;
+                    }
+                });
+                const accountingInput = document.getElementById(`accounting-input-${i}`);
+                if (accountingInput) {
+                    data[`accounting-input-${i}`] = accountingInput.value;
+                }
+            }
+            localStorage.setItem('boblists-data', JSON.stringify(data));
+        }
+
+        // Local Storage ထဲက data တွေကို ပြန်ပြီး load လုပ်မယ့် function
+        function loadData() {
+            const data = JSON.parse(localStorage.getItem('boblists-data'));
+            if (data) {
+                for (let i = 1; i <= totalLists; i++) {
+                    // စာရင်းအမည်ကို ပြန်ပြီး load လုပ်မယ်
+                    const nameInput = document.getElementById(`list-name-${i}`);
+                    if (nameInput && data[`list-name-${i}`] !== undefined) {
+                        nameInput.value = data[`list-name-${i}`];
+                    }
+                    
+                    daysOfWeek.forEach(day => {
+                        const inputElement = document.getElementById(`${day}-input-${i}`);
+                        if (inputElement && data[inputId] !== undefined) {
+                            inputElement.value = data[inputId];
+                        }
+                    });
+                    const accountingInput = document.getElementById(`accounting-input-${i}`);
+                    if (accountingInput && data[`accounting-input-${i}`] !== undefined) {
+                        accountingInput.value = data[`accounting-input-${i}`];
+                    }
+                    updateListResults(i);
+                }
+            }
+        }
+
+        // Input တွေ ပြောင်းလဲတိုင်း updateResults function နဲ့ saveData function ကို ခေါ်မယ်
+        document.addEventListener('DOMContentLoaded', (event) => {
+            loadData();
+            for (let i = 1; i <= totalLists; i++) {
+                const listInputs = [
+                    ...document.querySelectorAll(`[data-list-id="${i}"] .daily-input`),
+                    document.getElementById(`accounting-input-${i}`),
+                    document.getElementById(`list-name-${i}`) // အမည်ပေးတဲ့ input ကိုပါ ထည့်လိုက်ပြီ
+                ];
+                listInputs.forEach(input => {
+                    input.addEventListener('input', () => {
+                        updateListResults(i);
+                        saveData();
+                    });
+                });
+            }
+            
+            // Reset button click listener
+            document.getElementById('reset-button').addEventListener('click', () => {
+                for (let i = 1; i <= totalLists; i++) {
+                    const nameInput = document.getElementById(`list-name-${i}`);
+                    if(nameInput) {
+                        nameInput.value = ''; // အမည်ကို ရှင်းမယ်
+                    }
+
+                    daysOfWeek.forEach(day => {
+                        const input = document.getElementById(`${day}-input-${i}`);
+                        if (input) {
+                            input.value = '';
+                        }
+                    });
+                    const accountingInput = document.getElementById(`accounting-input-${i}`);
+                    if (accountingInput) {
+                        accountingInput.value = '';
+                    }
+                    updateListResults(i);
+                }
+                localStorage.removeItem('boblists-data');
+            });
+        });
+    </script>
+</body>
+</html>

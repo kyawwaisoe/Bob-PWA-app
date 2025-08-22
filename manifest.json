@@ -1,0 +1,21 @@
+{
+  "name": "BOB Lists",
+  "short_name": "BOB App",
+  "description": "Daily balance calculator app for BOB",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f0f2f5",
+  "theme_color": "#ffffff"
+}
